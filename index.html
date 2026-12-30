@@ -380,7 +380,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .li .tx{flex:1;min-width:0}
 .li .tx b{display:block;font-size:17px;font-weight:700;line-height:20px;color:#000}
 .li .tx small{display:block;font-size:12px;line-height:14px;color:#6B6B6B;margin-top:2px}
-.lis.gap .li+.li{margin-top:14px}
+.lis.gap{margin-top:-7px;margin-bottom:-7px}
+.lis.gap .li{box-sizing:content-box;padding:7px 0}
+.lis .li+.li{border-top:1px solid #EFEFEF}
 .lis.gap56 .li{min-height:56px}
 .lis.sep .li{min-height:72px}
 .lis.sep .li+.li{border-top:1px solid #EFEFEF}
@@ -1492,7 +1494,7 @@ const lb=$('#lb'), phone=$('#phone');
 let P=null; // 這次操作的狀態
 
 function openProto(group,demo){
-  P={group,demo,stack:['me'],popup:null,clicks:0,path:['me'],t0:Date.now(),done:false,giveTimer:null};
+  P={group,demo,stack:['home'],popup:null,clicks:0,path:['home'],t0:Date.now(),done:false,giveTimer:null};  /* 一打開是首頁，受測者自己切到「帳號」 */
   lb.classList.add('show'); lb.classList.toggle('demo',!!demo);
   document.body.style.overflow='hidden';
   $('#giveup').style.visibility=demo?'visible':'hidden';  /* 第十版：正式作答沒有放棄選項 */
@@ -1709,6 +1711,7 @@ function appHTML(stack,popup){
 /* ---------- 畫面總覽：取消路徑攤開（圖說照 Figma 流程圖） ---------- */
 const FLOWS={
   ALL:{name:'取消流程（九步驟）',steps:[
+    [['home'],'首頁（App 一打開的畫面）：點選下方「帳號」'],
     [['me'],'帳號：點選會員方案卡片'],
     [['me','plan'],'管理會員方案：未標示「取消訂閱」，點選「變更付款方式」（手法：取消訂閱困難）',1],
     [['me','plan','pay'],'變更付款方式：沒有取消選項，點選左上角返回'],
@@ -1728,7 +1731,7 @@ function showOverview(){
     html+=`<h2 style="margin:18px 0 8px">${FLOWS[g].name}</h2><div class="ov-row">`;
     FLOWS[g].steps.forEach(([stack,label,hl,pop],i)=>{
       html+=`<div class="ov-cell"><div class="ov-phone${hl?' hl':''}">${appHTML(stack,pop)}</div>
-        <div class="ov-cap${hl?' hl':''}">${i+1}. ${label}</div></div>`;
+        <div class="ov-cap${hl?' hl':''}">${stack[0]==='home'?'起點':i}. ${label}</div></div>`;
     });
     html+=`</div>`;
   }
