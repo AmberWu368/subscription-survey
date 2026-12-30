@@ -373,21 +373,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 /* 清單列 */
 .lis{margin:0 20px;flex:none}
 .lis.mt{margin-top:14px}
-.li{display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer}
+.li{display:flex;align-items:center;gap:14px;min-height:72px;cursor:pointer}  /* 四個列表頁同一套：列高 72、標題 16、副標 13、列間分隔線 */
 .li.static{cursor:default}
 .li .tile{width:35px;height:35px;border-radius:10px;background:#FFF1E2;color:#FF7A00;display:flex;align-items:center;
   justify-content:center;flex:none;font-size:22px;line-height:1;font-weight:400}
 .li .tx{flex:1;min-width:0}
-.li .tx b{display:block;font-size:17px;font-weight:700;line-height:20px;color:#000}
-.li .tx small{display:block;font-size:12px;line-height:14px;color:#6B6B6B;margin-top:2px}
-.lis.gap{margin-top:-7px;margin-bottom:-7px}
-.lis.gap .li{box-sizing:content-box;padding:7px 0}
+.li .tx b{display:block;font-size:16px;font-weight:700;line-height:19px;color:#000}
+.li .tx small{display:block;font-size:13px;line-height:16px;color:#6B6B6B;margin-top:3px}
 .lis .li+.li{border-top:1px solid #EFEFEF}
-.lis.gap56 .li{min-height:56px}
-.lis.sep .li{min-height:72px}
-.lis.sep .li+.li{border-top:1px solid #EFEFEF}
-.lis.sep .li .tx b{font-size:16px;font-weight:700;line-height:19px}
-.lis.sep .li .tx small{font-size:13px;line-height:16px;margin-top:3px}
 .li .chv{color:#FF7A00;display:flex;flex:none;margin-right:10px}
 .sw2{width:40px;height:24px;border-radius:12px;background:#FF7A00;position:relative;flex:none;margin-right:6px}
 .sw2:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
@@ -1612,7 +1605,7 @@ const SCREENS={
   me:()=>['帳號',`
     <div class="prof2"><span class="av">美</span><div><strong>嗨，美食家</strong><small>0912-***-***</small></div></div>
     ${pcard('data-go="plan"')}
-    <div class="lis gap" style="margin-top:7px">
+    <div class="lis mt">
       ${li('ticket','優惠券','目前有 2 張可用','data-go="coupon"')}${li('gift','邀請朋友','雙方各得 $50 折價券','data-go="invite"')}
       ${li('card','付款方式','信用卡 **** 1234','data-go="wallet"')}${li('chat','客服中心','常見問題與聯絡我們','data-go="help"')}
     </div><div style="height:14px;flex:none"></div>`,true,'me'],
@@ -1627,14 +1620,14 @@ const SCREENS={
     <div class="sech">目前的付款方式</div>
     <div class="curpay"><span class="rd"></span><div class="tx"><strong>信用卡 **** 1234</strong><small>每月 15 日自動扣款</small></div><span class="pill-on">使用中</span></div>
     <div class="sech gap32">其他付款方式</div>
-    <div class="lis gap gap56">
+    <div class="lis">
       ${li('','新增信用卡','改用另一張卡扣款','',{plus:1})}${li('','新增行動支付','尚未綁定','',{plus:1})}
     </div>
     <div class="foot b20"><button class="pbtn" data-act="save">儲存變更</button></div>`],
   change:()=>['管理訂閱',`
     <div class="strip"></div>
     <div class="sech">方案選項</div>
-    <div class="lis sep">
+    <div class="lis">
       ${li('cal','改為年繳方案','年繳 $990，省下 2 個月','data-go="yearly"',{chev:1})}${li('xc','取消訂閱','停止自動續訂','data-act="cancel"',{chev:1})}
     </div>`],
   choice:()=>['',`<div class="fullpg q"><div class="qcirc">？</div>
