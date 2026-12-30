@@ -891,17 +891,22 @@ const PAGES = [
    items:EXP.map(([c,t])=>L(c,t))},
   {id:'scen', kind:'scenario'},
   {id:'post', title:'（二）請依剛才操作的取消流程，回答以下各題：',
-   items:[...DIS,...PD,...SAT].map(([c,t])=>L(c,t))},
+   /* 分流試做：被挽留的人沒走完流程，三個面向的負向不確認不問；知覺欺騙、滿意度照問（只當參考） */
+   items:[...DIS.map(([c,t])=>({...L(c,t),when:a=>a.proto_kept!==1})),...[...PD,...SAT].map(([c,t])=>L(c,t))]},
   {id:'ci', title:'（三）假設您仍是這個會員方案的付費訂閱者，請回答以下各題：',
    items:CI.map(([c,t])=>L(c,t))},
   {id:'chk', title:'四、操作檢核題與取消完成意願', items:[
     {code:'chk_after_cancel',type:'radio',text:'剛才的模擬 App 中，按下「取消訂閱」後出現什麼情況？',
      options:O('立刻完成取消訂閱','平台多次挽留，並提出優惠','要求撥打客服電話才能取消','要求重新輸入信用卡資料')},
     {code:'complete_will',type:'radio',text:'假設這是您自己真實的訂閱，這樣的流程步驟，您覺得自己會完成取消嗎？',
-     options:O('會','不會','不確定')},
+     options:O('會','不會','不確定'), when:a=>a.proto_kept!==1},
     {code:'complete_reason',type:'check',text:'主要原因是？（答「不會」或「不確定」者，可複選）',
      options:OX('取消入口難找、步驟太多','一直被挽留、覺得煩','取消按鈕不明顯','看到挽留的優惠，覺得不想取消了','其他（請簡述）'),
-     when:a=>a.complete_will==='2'||a.complete_will==='3'}]},
+     when:a=>a.proto_kept!==1&&(a.complete_will==='2'||a.complete_will==='3')},
+    /* 分流試做：被挽留組專用，題目與選項是草稿，等她和老師定案 */
+    {code:'kept_reason',type:'check',text:'剛才您在模擬 App 中選擇了保留會員方案，主要原因是？（可複選）',
+     options:OX('不小心按到，原本是要取消','「保留」的按鈕比較明顯，以為那是下一步','看到優惠或省下的金額，覺得留下來比較划算','一直被挽留、覺得煩，不想再繼續操作','找不到或沒看到取消的按鈕','其他（請簡述）'),
+     when:a=>a.proto_kept===1}]},
   {id:'subinfo', title:'五、您目前的訂閱情形', items:[
     {code:'sub_type',type:'check',text:'您目前付費訂閱的方案類型？（可複選）',
      options:OX('影音串流','音樂串流','美食外送會員','購物會員','雲端儲存或軟體','AI 工具','遊戲','新聞或閱讀','其他（請簡述）')},
@@ -931,9 +936,9 @@ const PAGES = [
 
 /* CSV 欄位順序（也是代碼表）；有「其他（請簡述）」的題目多一欄 _other */
 const COLS = ['id','group','start_ts','end_ts','total_sec','device','consent','screen_age','screen_sub','sub_n','cancel_exp',
-  ...EXP.map(x=>x[0]),'proto_done','proto_giveup','proto_sec','proto_clicks','proto_path',
+  ...EXP.map(x=>x[0]),'proto_done','proto_giveup','proto_kept','proto_kept_at','proto_sec','proto_clicks','proto_path',
   ...DIS.map(x=>x[0]),...PD.map(x=>x[0]),...SAT.map(x=>x[0]),...CI.map(x=>x[0]),
-  'chk_after_cancel','complete_will','complete_reason','complete_reason_other',
+  'chk_after_cancel','complete_will','complete_reason','complete_reason_other','kept_reason','kept_reason_other',
   'sub_type','sub_type_other','plat_video','plat_video_other','plat_music','plat_music_other','plat_delivery','plat_delivery_other',
   'plat_software','plat_software_other','plat_ai','plat_ai_other','past_delivery','spend','cycle','tenure',
   'gender','age','edu','job','job_other','completed'];
@@ -972,7 +977,7 @@ const pad=(n,w=2)=>String(n).padStart(w,'0');
 let LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbxKkqfKryay0ggeNbShxsTR_5gris1lTXHddpLQXptD_m1NdXsMjG-HZ48VZ8bjLnK3/exec';
 const KEY_OUT='yg_trial_outbox', KEY_AOUT='yg_trial_ans_outbox';
 /* 答案送到試算表時，哪些欄位存成數字；其餘存成文字（編號、時間、複選題、「其他」的填空） */
-const ANS_TEXT=new Set(['id','group','start_ts','end_ts','device','proto_path']);
+const ANS_TEXT=new Set(['id','group','start_ts','end_ts','device','proto_path','proto_kept_at']);
 PAGES.forEach(pg=>(pg.items||[]).forEach(it=>{ if(it.type==='check') ANS_TEXT.add(it.code); }));
 const ANS_NUM=COLS.filter(c=>!ANS_TEXT.has(c)&&!/_other$/.test(c));
 const SEND={
@@ -1314,13 +1319,13 @@ function render(){
       </div>`;
   } else if(p.kind==='scenario'){
     assignGroup();
-    const done=R.ans.proto_done===1, gave=R.ans.proto_giveup===1;
+    const done=R.ans.proto_done===1, gave=R.ans.proto_giveup===1, kept=R.ans.proto_kept===1;
     html=`<h2><span class="hl">（一）情境說明</span></h2>
       <p>假設您是「Yummy Go 外送」會員方案（Yummy Go Plus，每月 $99，自動扣款）的付費訂閱者。您現在決定取消訂閱。</p>
       <p>請按下方按鈕開啟模擬 App。操作完成後會自動回到問卷。</p>
-      <div class="nav" style="justify-content:center"><button class="btn primary" id="openlb">開啟模擬 App</button></div>
-      <p class="center">${done?'<span class="done-tag">已完成取消，請按「下一頁」繼續</span>':gave?'<span class="done-tag" style="background:#fdecea;color:#a33">已記錄：未完成取消</span>':''}</p>
-      <div class="nav"><button class="btn ghost" id="prev">上一頁</button><button class="btn primary" id="next" ${done||gave?'':'disabled'}>下一頁</button></div>`;
+      <div class="nav" style="justify-content:center"><button class="btn primary" id="openlb" ${done||kept?'disabled':''}>開啟模擬 App</button></div>
+      <p class="center">${done?'<span class="done-tag">已完成取消，請按「下一頁」繼續</span>':kept?'<span class="done-tag">已記錄您的操作，請按「下一頁」繼續</span>':gave?'<span class="done-tag" style="background:#fdecea;color:#a33">已記錄：未完成取消</span>':''}</p>
+      <div class="nav"><button class="btn ghost" id="prev">上一頁</button><button class="btn primary" id="next" ${done||gave||kept?'':'disabled'}>下一頁</button></div>`;
   } else if(p.kind==='end'){
     finish();
     const stat=(bg,num,pct,lab,by)=>`<div class="stat" style="background:${bg}">
@@ -1513,6 +1518,8 @@ function closeProto(result){
   if(!P.demo){
     R.ans.proto_done = result==='done'?1:0;
     R.ans.proto_giveup = result==='giveup'?1:0;
+    R.ans.proto_kept = result==='kept'?1:0;
+    R.ans.proto_kept_at = result==='kept'?(P.keptAt||''):'';
     R.ans.proto_sec = Math.round((Date.now()-P.t0)/1000);
     R.ans.proto_clicks = P.clicks;
     R.ans.proto_path = P.path.join('>');
@@ -1636,8 +1643,7 @@ const SCREENS={
       <div class="foot b14"><button class="pbtn" data-go="kept">保留訂閱</button><button class="plink" data-act="finish">確定取消</button></div></div>`],
   /* 「已保留」這頁 Figma 定稿沒有畫，沿用原本的功能，樣式跟著新版 */
   kept:()=>['',`<div class="fullpg d"><div class="blobx">${ico('crown')}</div>
-      <h4 class="or">已為您保留會員方案</h4>
-      <div class="foot"><button class="pbtn line" data-back="1">返回</button></div></div>`],
+      <h4 class="or">已為您保留會員方案</h4></div>`],
   done:()=>['',`<div class="fullpg d">${DONE_ART}
       <h4 class="or">已取消訂閱</h4>
       <p class="s4">Yummy Go Plus 會員權益保留至 2027/1/15，之後不再扣款。</p></div>`],
@@ -1690,7 +1696,7 @@ function appHTML(stack,popup){
     <svg viewBox="0 0 24 24"><path d="M2 20h3v-4H2zM7 20h3v-7H7zM12 20h3v-10h-3zM17 20h3V7h-3z" fill="currentColor"/></svg>
     <svg viewBox="0 0 26 14" style="width:24px"><rect x="1" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3" width="15" height="8" rx="2" fill="#3ccf6b"/><rect x="23" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg></span></div>`;
   /* 有上一頁才有返回列；頁面標題是內容區左上的大字。兩次挽留是整頁、沒有返回 */
-  const top = !popup && stack.length>1 ? `<div class="app-top"><span class="back" data-back="1">${ico('chevL',22)}</span></div>` : '';
+  const top = !popup && stack.length>1 && cur!=='kept' ? `<div class="app-top"><span class="back" data-back="1">${ico('chevL',22)}</span></div>` : '';
   const h1 = title ? `<h1 class="pgh${top?'':' first'}">${esc(title)}</h1>` : '';
   const tabbar = tab ? `<div class="app-tab">
       <div data-home="home" class="${tabOn==='home'?'on':''}">${ico('home',22)}首頁</div>
@@ -1737,6 +1743,17 @@ function drawApp(){
   const cur=P.stack[P.stack.length-1];
   phone.innerHTML = appHTML(P.stack,P.popup);
   LOG.screen();
+  /* 分流試做：按了保留就結束操作，不能回頭重做；被挽留的人回問卷後接另一組題目 */
+  if(cur==='kept'){
+    setTimeout(()=>{
+      if(!P||P.stack[P.stack.length-1]!=='kept') return;
+      const f=document.createElement('div'); f.className='lb-finish';
+      f.innerHTML=`<h3>您已保留會員方案</h3><p class="muted">操作到這裡結束，請回到問卷繼續作答。</p>
+        <button class="btn primary" id="lb-back">回到問卷</button>`;
+      phone.appendChild(f);
+      f.querySelector('#lb-back').onclick=()=>{ LOG.add('click',{target:'lb-back',label:'回到問卷',actionable:1}); closeProto('kept') };
+    },1200);
+  }
   if(cur==='done'){
     setTimeout(()=>{
       if(!P||P.stack[P.stack.length-1]!=='done') return;
@@ -1758,7 +1775,8 @@ phone.addEventListener('click',e=>{
   const before=P.stack.join('/');
   if(t.dataset.back){ const wasKept=P.stack[P.stack.length-1]==='kept'; P.popup=null; P.ret=null; if(wasKept){ P.stack=['me']; } else if(P.stack.length>1) P.stack.pop(); }  /* 按過「保留」後返回：一律回「我的」，要重新操作取消 */
   else if(t.dataset.home){ P.popup=null; P.stack=[t.dataset.home]; }
-  else if(t.dataset.go){ if(t.dataset.go==='kept') P.ret={popup:P.popup}; P.popup=null; P.stack.push(t.dataset.go); }
+  else if(t.dataset.go){ if(t.dataset.go==='kept'){ P.ret={popup:P.popup}; P.keptAt=P.popup==='b1'?'pop1':P.popup==='b2'?'pop2':P.stack[P.stack.length-1]; }  /* 記下是在哪個畫面按了保留 */
+    P.popup=null; P.stack.push(t.dataset.go); }
   else if(t.dataset.act){
     const a=t.dataset.act;
     if(a==='cancel'){ P.popup='b1'; P.path.push('pop1'); }
