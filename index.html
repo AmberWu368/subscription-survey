@@ -626,51 +626,70 @@ const save=()=>store.set(KEY_CUR,R);
 
 /* =========================================================
    操作紀錄：每一次點擊、每一次換畫面都記一筆
-   目前只存在這台電腦的瀏覽器，用「試做工具」查看或下載
+   會存在這台電腦的瀏覽器（用「試做工具」查看或下載），有設定 LOG_ENDPOINT 的話也會送到試算表
    ========================================================= */
 const KEY_LOG='yg_trial_events';
 const EV_COLS=['pid','seq','time','t_ms','t_perf','section','page','event','target','label','actionable','value','demo'];
 const VISIT_COLS=['pid','visit_n','section','page','enter_time','dwell_sec','active_sec','hidden_sec','clicks','misclicks','exit_by','demo'];
 const pad=(n,w=2)=>String(n).padStart(w,'0');
 
-/* ---------- 把操作紀錄送到 Google 試算表 ----------
+/* ---------- 把操作紀錄和問卷答案送到 Google 試算表 ----------
    LOG_ENDPOINT 貼上 Apps Script「網頁應用程式」的網址（結尾是 /exec）。
-   留空就不傳送，紀錄只存在這台電腦的瀏覽器。
-   做法：紀錄先排進待送清單，每換一個畫面就送一批；沒收到「成功」就留著，之後自動重送。
-   同一筆（pid＋seq）重送時，試算表那邊會略過，不會重複。 */
+   留空就不傳送，資料只存在這台電腦的瀏覽器。
+   操作紀錄（events 工作表）：先排進待送清單，每換一個畫面就送一批；沒收到「成功」就留著，之後自動重送。
+     同一筆（pid＋seq）重送時，試算表那邊會略過，不會重複。
+   問卷答案（answers 工作表）：填完問卷、或篩選題沒通過時送出，每位填答者一列；
+     重送時試算表會蓋掉同一位原本那一列，不會重複。 */
 let LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbxKkqfKryay0ggeNbShxsTR_5gris1lTXHddpLQXptD_m1NdXsMjG-HZ48VZ8bjLnK3/exec';
-const KEY_OUT='yg_trial_outbox';
+const KEY_OUT='yg_trial_outbox', KEY_AOUT='yg_trial_ans_outbox';
+/* 答案送到試算表時，哪些欄位存成數字；其餘存成文字（編號、時間、複選題、「其他」的填空） */
+const ANS_TEXT=new Set(['id','group','start_ts','end_ts','device','proto_path']);
+PAGES.forEach(pg=>(pg.items||[]).forEach(it=>{ if(it.type==='check') ANS_TEXT.add(it.code); }));
+const ANS_NUM=COLS.filter(c=>!ANS_TEXT.has(c)&&!/_other$/.test(c));
 const SEND={
-  q:store.get(KEY_OUT,[]), busy:false, fails:0, timer:null, sent:0,
-  keep(){ store.set(KEY_OUT,this.q) },
+  q:store.get(KEY_OUT,[]), aq:store.get(KEY_AOUT,[]), busy:false, fails:0, timer:null, sent:0, asent:0,
+  keep(){ store.set(KEY_OUT,this.q); store.set(KEY_AOUT,this.aq) },
   queue(ev){ if(!LOG_ENDPOINT) return; this.q.push(ev); this.keep(); },
+  /* 問卷答案：同一位填答者只留最新的一份，排進去就馬上送 */
+  answer(row){ if(!LOG_ENDPOINT) return; this.aq=this.aq.filter(r=>r.id!==row.id); this.aq.push(row); this.keep(); this.flush(); },
   after(event){
     if(!LOG_ENDPOINT) return;
     if(/^(page_enter|screen_enter|app_close|session_load|hidden|pagehide)$/.test(event)) this.flush();
     else this.plan();
   },
   flush(){
-    if(!LOG_ENDPOINT||this.busy||!this.q.length) return;
+    if(!LOG_ENDPOINT||this.busy||!(this.q.length||this.aq.length)) return;
     const batch=this.q.slice(0,80), ids=new Set(batch.map(e=>e.pid+'#'+e.seq));
-    this.busy=true; clearTimeout(this.timer);
+    const ans=this.aq.slice(0,5), snap=ans.map(r=>JSON.stringify(r));
+    const body={v:1,events:batch};
+    if(ans.length){ body.answers=ans; body.ans_cols=COLS; body.ans_num=ANS_NUM; }
+    this.busy=true; clearTimeout(this.timer); let ok=false;
     /* 不加任何標頭、內容用純文字送，瀏覽器才不會先發預檢請求；keepalive 讓頁面被切走時也盡量送完 */
-    fetch(LOG_ENDPOINT,{method:'POST',body:JSON.stringify({v:1,events:batch}),keepalive:true})
+    fetch(LOG_ENDPOINT,{method:'POST',body:JSON.stringify(body),keepalive:true})
       .then(r=>r.json())
       .then(j=>{ if(!j||!j.ok) throw new Error('not ok');
-        this.q=this.q.filter(e=>!ids.has(e.pid+'#'+e.seq)); this.keep(); this.sent+=batch.length; this.fails=0; })
+        this.q=this.q.filter(e=>!ids.has(e.pid+'#'+e.seq)); this.sent+=batch.length; this.keep();
+        if(ans.length){
+          /* 回覆裡有 a（收到幾份答案）才算試算表真的收了；舊版接收程式沒有這一項，就留著重送 */
+          if(typeof j.a!=='number') throw new Error('answers not accepted');
+          this.aq=this.aq.filter(r=>!snap.includes(JSON.stringify(r))); this.asent+=ans.length; this.keep();
+        }
+        this.fails=0; ok=true; })
       .catch(()=>{ this.fails++; })
-      .then(()=>{ this.busy=false; this.plan(); });
+      .then(()=>{ this.busy=false; if(ok&&this.aq.length) this.flush(); else this.plan(); });
   },
   /* 還有沒送出的就排下一次：平常 5 秒後，連續失敗就拉長到最多 60 秒 */
   plan(){
     clearTimeout(this.timer);
-    if(!LOG_ENDPOINT||!this.q.length) return;
+    if(!LOG_ENDPOINT||!(this.q.length||this.aq.length)) return;
     this.timer=setTimeout(()=>this.flush(), Math.min(60000,5000*Math.pow(2,Math.min(this.fails,4))));
   },
   status(){
-    if(!LOG_ENDPOINT) return '傳送：還沒設定試算表網址，紀錄只存在這台電腦的瀏覽器。';
-    const n=this.q.length;
-    return n?`傳送：還有 ${n} 筆等待送出${this.fails?`（已連續失敗 ${this.fails} 次，會自動重試）`:''}。`:'傳送：全部已送到試算表。';
+    if(!LOG_ENDPOINT) return '傳送：還沒設定試算表網址，資料只存在這台電腦的瀏覽器。';
+    const n=this.q.length, a=this.aq.length;
+    if(!n&&!a) return '傳送：操作紀錄和問卷答案都已送到試算表。';
+    const what=[n?`${n} 筆操作紀錄`:'', a?`${a} 份問卷答案`:''].filter(Boolean).join('、');
+    return `傳送：還有 ${what}等待送出${this.fails?`（已連續失敗 ${this.fails} 次，會自動重試）`:''}。`;
   }
 };
 const LOG={
@@ -937,6 +956,9 @@ function pushAll(){
   Object.keys(row).forEach(k=>{ if(Array.isArray(row[k])) row[k]=row[k].join(';'); });
   const i=all.findIndex(x=>x.id===row.id); if(i>=0) all[i]=row; else all.push(row);
   store.set(KEY_ALL,all);
+  /* 同一份也送到試算表（只送 CSV 會有的欄位，空的不送） */
+  const out={}; COLS.forEach(c=>{ if(row[c]!==undefined&&row[c]!=='') out[c]=row[c]; });
+  SEND.answer(out);
 }
 
 /* =========================================================
@@ -1208,7 +1230,7 @@ $('#tt-fill').onclick=()=>{
 };
 $('#tt-demo').onclick=()=>{$('#tt').style.display='none';openProto('ALL',true)};
 $('#tt-clear').onclick=()=>{ if(!confirm('要清除這台電腦上所有測試資料嗎？')) return;
-  try{localStorage.removeItem(KEY_CUR);localStorage.removeItem(KEY_ALL);localStorage.removeItem(KEY_LOG);localStorage.removeItem(KEY_OUT)}catch(e){} SEND.q=[]; LOG.curPage=null; R=newResp();save();render(); };
+  try{localStorage.removeItem(KEY_CUR);localStorage.removeItem(KEY_ALL);localStorage.removeItem(KEY_LOG);localStorage.removeItem(KEY_OUT);localStorage.removeItem(KEY_AOUT)}catch(e){} SEND.q=[]; SEND.aq=[]; LOG.curPage=null; R=newResp();save();render(); };
 $('#tt-csv').onclick=()=>{
   const all=store.get(KEY_ALL,[]);
   const cell=v=>{v=v===undefined||v===null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
