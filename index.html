@@ -615,7 +615,7 @@ body.on-intro .top{position:absolute;left:0;right:0;top:0;background:none;animat
 
 /* 封面的深色頁首 */
 .qhero{position:relative;overflow:hidden;background-color:#0b0d10;color:#e4e7eb;display:flex;align-items:center;justify-content:center;
-  min-height:clamp(330px,54vh,460px);padding:124px 20px 84px;
+  min-height:clamp(250px,34vh,310px);padding:98px 20px 58px;
   background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.11),transparent 34%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
   background-size:auto,56px 56px,56px 56px;background-position:0 0,var(--gx,0px) var(--gy,0px),var(--gx,0px) var(--gy,0px)}
 .qhero[hidden]{display:none}
@@ -677,6 +677,23 @@ body.on-intro .card{border-top:none;padding-top:30px}
 .consent{border:1.6px solid var(--k);border-radius:10px;font-weight:600;transition:background .16s,color .16s}
 .consent:has(input:checked){background:var(--k);color:#fff;box-shadow:none}
 .consent input{accent-color:#fff}
+/* 封面底部：同意勾選和「開始填答」固定在畫面最下面 */
+body{overflow-x:clip}
+body.on-intro .wrap{padding-bottom:0}
+.cover .nav.trial{justify-content:flex-end;margin-top:14px}
+.cover .cta{position:sticky;bottom:0;z-index:5;display:flex;align-items:stretch;gap:12px;margin-top:22px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.cover .cta::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#fff;border-top:1px solid var(--ln)}
+.cover .cta .consent{flex:1 1 auto;margin:0;padding:10px 14px;align-items:center}
+.cover .cta .consent input{margin:0}
+.cover .cta .btn{flex:0 0 auto;white-space:nowrap}
+body.on-intro #tt-btn{bottom:84px}
+@media(max-width:620px){
+  .cover .cta{flex-direction:column;gap:10px}
+  .cover .cta .consent{font-size:.92rem;padding:10px 12px}
+  .cover .cta .btn{width:100%}
+  .cover .nav.trial{justify-content:flex-start}
+  body.on-intro #tt-btn{bottom:136px}
+}
 /* 結束頁 */
 .endpg .thanks{background:var(--soft);border:none;border-left:4.8px solid var(--k);border-radius:0 10px 10px 0;font-weight:600;margin:0 0 22px}
 .endpg .lead{font-weight:400}
@@ -1119,7 +1136,7 @@ const FX=(()=>{
       if(wide){ px=cx+sx*(hw+ax*(.34+.1*j[0])); py=cy+sy*(hh*.5+Math.min(ay,130)*(.2+.3*j[1])); }
       else    { px=cx+sx*W*(.22+.07*j[0]);      py=cy+sy*(hh+ay*(.4+.08*j[1])); }
       py=clamp(py,74,H-18);
-      const P=add(px,py,0,null,i), n=wide?3:2;
+      const P=add(px,py,0,null,i), n=wide?3:(ay<50?0:2);
       for(let k=0;k<n;k++){
         const alt=(k+i)%2; let qx,qy;
         if(wide){ qx=px+sx*ax*(.3+.07*alt); qy=py+(k-1)*Math.min(58,H*.16)+sy*12; }
@@ -1277,8 +1294,9 @@ function render(){
         <p class="wish2">身體健康，萬事如意</p>
         <div class="sign">國立高雄師範大學事業經營學系<br>研究生：吳宜庭　敬啟<br>指導教授：許惠媚　博士<br>Email：${esc(CONTACT_EMAIL)}<br>中華民國${SURVEY_YEAR?` ${esc(SURVEY_YEAR)} `:'　　'}年${SURVEY_MONTH?` ${esc(SURVEY_MONTH)} `:'　　'}月</div>
       </div>
-      <label class="consent"><input type="checkbox" id="consent" name="consent" value="1" ${ok?'checked':''}><span>我已閱讀以上說明，並同意參加本研究。</span></label>
-      <div class="nav"><button class="btn ghost" id="skipapp">【試做】跳過問卷，直接看 APP</button><button class="btn primary" id="next" ${ok?'':'disabled'}>開始填答</button></div>
+      <div class="nav trial"><button class="btn ghost" id="skipapp">【試做】跳過問卷，直接看 APP</button></div>
+      <div class="cta"><label class="consent"><input type="checkbox" id="consent" name="consent" value="1" ${ok?'checked':''}><span>我已閱讀以上說明，並同意參加本研究。</span></label>
+      <button class="btn primary" id="next" ${ok?'':'disabled'}>開始填答</button></div>
       </div>`;
   } else if(p.kind==='scenario'){
     assignGroup();
