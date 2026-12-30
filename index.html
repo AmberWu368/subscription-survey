@@ -729,6 +729,19 @@ body.on-intro #tt-btn{bottom:84px}
   .btn{padding:10px 18px}
   .qhero-box{padding:18px 20px 22px}
 }
+/* 手機：模擬 App 佔滿整個畫面，不畫手機框、不畫假的狀態列（真手機自己有）；電腦維持有框。只改外框，App 裡面的畫面不動 */
+@media(max-width:620px){
+  #lb{padding:0;background:#fff;align-items:stretch;justify-content:flex-start}
+  .lb-task{flex:none;max-width:none;margin:0;padding:9px 14px;background:#111418;color:#fff;font-size:.82rem;line-height:1.45;text-wrap:balance}
+  .phone{flex:1 1 auto;min-height:0;width:100%;height:auto;padding:0;border-radius:0;background:#fff;box-shadow:none}
+  .screen,.lb-finish{border-radius:0}
+  .screen{padding-top:12px}
+  .sbar,.hind{display:none}
+  .lb-giveup{flex:none;margin:0;padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px));background:#111418;color:#d2d6dc;font-size:.82rem}
+  #giveup[style*="hidden"]{display:none}
+  body:has(#lb.show) #tt-btn{display:none}
+}
+/* 手機滿版結束 */
 /* 系統設定「減少動態效果」的人：全部靜止 */
 @media(prefers-reduced-motion:reduce){
   .top,.top .dots i,.qhero-box,.tcaret::after,.card.enter,.wrap .scale button.on{animation:none}
