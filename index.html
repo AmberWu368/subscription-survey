@@ -329,6 +329,158 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mepg .sc{margin-bottom:8px;padding:8px 14px}
 .mepg .row{padding:9px 0}
 
+/* ===== v7 模擬 App：照 Figma「流程圖 v5｜論文用（九步驟）」定稿（2026-12-30）=====
+   數值取自 Figma：主色 #FF7A00、淡橘 #FFF5EA、說明字 #6B6B6B、淡化連結 #C2C2C2、字體 Noto Sans TC */
+.screen{background:#fff;color:#000;container-type:size;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif}
+.screen.orange{background:#FF7A00}
+.screen.orange .sbar{color:#fff}
+.app-top,.hind{background:#fff}
+.app-top{height:44px;padding:0 20px;border-bottom:none}
+.app-top .back{width:24px;height:24px;justify-content:flex-start}
+.app-body{background:#fff!important;padding-bottom:0;display:flex;flex-direction:column}
+.app-body.popv{background:transparent!important;animation:up .28s ease}
+.pg{flex:1 0 auto;display:flex;flex-direction:column;min-width:0}
+.pgh{font-size:32px;font-weight:700;line-height:38px;margin:0 20px;letter-spacing:0}
+.pgh.first{margin-top:8px}
+.pgh+.meal{margin-top:12px}
+.sech{font-size:20px;font-weight:700;line-height:24px;margin:14px 20px}
+.app-tab{height:55px;padding-top:8px;border-top:none;box-shadow:none}
+.app-tab div{font-size:11px;gap:2px;color:#AFAFAF}
+.app-tab div.on{color:#FF7A00;font-weight:700}
+.app-tab div.on:before{content:none}
+/* 使用者 */
+.prof2{display:flex;align-items:center;gap:14px;margin:14px 20px 0;height:56px;flex:none}
+.prof2 .av{width:52px;height:52px;border-radius:50%;background:#FF7A00;color:#fff;font-size:22px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.prof2 strong{display:block;font-size:20px;line-height:24px;font-weight:700}
+.prof2 small{display:block;font-size:13px;line-height:16px;color:#6B6B6B;margin-top:2px}
+/* 橘底會員方案卡 */
+.pcard{margin:14px 20px 0;height:150px;border-radius:16px;background:#FF7A00;color:#fff;padding:18px;
+  display:flex;flex-direction:column;box-sizing:border-box;flex:none}
+.pcard[data-go]{cursor:pointer}
+.pc-top{display:flex;justify-content:space-between;align-items:center;height:24px;font-size:13px}
+.pc-pill{background:#fff;color:#FF7A00;font-size:11px;font-weight:700;height:24px;padding:0 12px;border-radius:12px;
+  display:flex;align-items:center}
+.pc-name{font-size:28px;font-weight:700;line-height:34px;margin-top:10px}
+.pc-bot{display:flex;justify-content:space-between;margin-top:auto}
+.pc-bot small{display:block;font-size:11px;line-height:13px}
+.pc-bot strong{display:block;font-size:15px;line-height:18px;font-weight:700;margin-top:1px}
+.pc-bot .r{text-align:right}
+/* 清單列 */
+.lis{margin:0 20px;flex:none}
+.lis.mt{margin-top:14px}
+.li{display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer}
+.li.static{cursor:default}
+.li .tile{width:35px;height:35px;border-radius:10px;background:#FFF1E2;color:#FF7A00;display:flex;align-items:center;
+  justify-content:center;flex:none;font-size:22px;line-height:1;font-weight:400}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:17px;font-weight:400;line-height:20px;color:#000}
+.li .tx small{display:block;font-size:12px;line-height:14px;color:#6B6B6B;margin-top:2px}
+.lis.gap .li+.li{margin-top:14px}
+.lis.gap56 .li{min-height:56px}
+.lis.sep .li{min-height:72px}
+.lis.sep .li+.li{border-top:1px solid #EFEFEF}
+.lis.sep .li .tx b{font-size:16px;font-weight:700;line-height:19px}
+.lis.sep .li .tx small{font-size:13px;line-height:16px;margin-top:3px}
+.li .chv{color:#FF7A00;display:flex;flex:none;margin-right:10px}
+.sw2{width:40px;height:24px;border-radius:12px;background:#FF7A00;position:relative;flex:none;margin-right:6px}
+.sw2:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.strip{height:6px;background:#FFF5EA;margin:14px 20px 0;flex:none}
+/* 變更付款方式 */
+.curpay{margin:0 20px;height:76px;border:2px solid #FF7A00;background:#FFF5EA;border-radius:14px;display:flex;
+  align-items:center;padding:0 18px 0 16px;gap:14px;box-sizing:border-box;flex:none}
+.curpay .rd{width:22px;height:22px;border-radius:50%;border:2px solid #FF7A00;box-sizing:border-box;display:flex;
+  align-items:center;justify-content:center;flex:none}
+.curpay .rd:after{content:"";width:12px;height:12px;border-radius:50%;background:#FF7A00}
+.curpay .tx{flex:1;min-width:0}
+.curpay .tx strong{display:block;font-size:17px;font-weight:700;line-height:20px}
+.curpay .tx small{display:block;font-size:12px;line-height:14px;color:#6B6B6B;margin-top:2px}
+.pill-on{background:#FF7A00;color:#fff;font-size:11px;font-weight:700;height:24px;padding:0 12px;border-radius:12px;
+  display:flex;align-items:center;flex:none}
+.sech.gap32{margin-top:32px}
+/* 膠囊按鈕與淡化連結 */
+.pbtn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:28px;border:none;
+  background:#FF7A00;color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;padding:0;margin:0}
+.pbtn.white{background:#fff;color:#FF7A00}
+.pbtn.line{background:#fff;color:#FF7A00;border:1.5px solid #FF7A00}
+.plink{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin:8px 0 0;border:none;
+  background:none;color:#C2C2C2;font-size:13px;font-weight:400;font-family:inherit;cursor:pointer;padding:0}
+.screen.orange .plink{color:#FFC48A}
+.foot{margin-top:auto;padding:16px 20px 30px;width:100%;box-sizing:border-box;flex:none}
+.foot.b14{padding-bottom:14px}
+.foot.b20{padding-bottom:20px}
+/* 滿版頁：兩次挽留、確認、完成 */
+.fullpg{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:62px}
+.fullpg.q{padding-top:90px}
+.fullpg.d{padding-top:72px}
+.blobx{width:126px;height:126px;margin:3px 0;border-radius:56px 71px 66px 61px;background:#FFF5EA;color:#FF7A00;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.blobx svg{width:56px;height:56px;fill:#FF7A00}
+.blobx svg.i{fill:none}
+.qcirc{width:126px;height:126px;border-radius:50%;background:#FFF5EA;color:#FF7A00;font-size:64px;font-weight:700;
+  line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.fullpg h4{font-size:26px;font-weight:700;line-height:31px;margin:36px 20px 0;color:#000}
+.fullpg h4.h30{font-size:30px;line-height:36px}
+.fullpg h4.or{color:#FF7A00;margin-top:24px}
+.fullpg .s1{font-size:14px;line-height:17px;color:#6B6B6B;margin:10px 20px 0}
+.fullpg .s2{font-size:13px;line-height:16px;color:#6B6B6B;margin:0 20px}
+.fullpg .s3{font-size:16px;line-height:27px;color:#6B6B6B;margin:14px 20px 0}
+.fullpg .s4{font-size:14px;line-height:24px;color:#6B6B6B;margin:10px auto 0;max-width:285px;padding:0 20px}
+.bignum{font-size:56px;font-weight:700;line-height:67px;color:#FF7A00;margin-top:16px}
+.bignum.b80{font-size:80px;line-height:96px;margin-top:10px}
+.offbox{margin:8px 20px 0;align-self:stretch;height:48px;border-radius:10px;background:#fff;color:#000;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.offbox b{font-size:18px;font-weight:700;color:#FF7A00}
+.screen.orange .fullpg h4,.screen.orange .fullpg .s1,.screen.orange .bignum{color:#fff}
+.doneart{width:215px;height:192px;flex:none;margin:4px 0}
+/* 螢幕比較矮時縮緊，讓按鈕不必捲動就看得到 */
+@container (max-height:700px){
+  .fullpg{padding-top:40px}.fullpg.q{padding-top:56px}.fullpg.d{padding-top:44px}
+  .foot{padding-bottom:22px}
+}
+@container (max-height:620px){
+  .fullpg{padding-top:22px}.fullpg.q{padding-top:34px}.fullpg.d{padding-top:24px}
+  .blobx,.qcirc{width:108px;height:108px}.blobx{border-radius:48px 61px 56px 52px}.blobx svg{width:48px;height:48px}.qcirc{font-size:54px}
+  .fullpg h4{margin-top:24px}
+  .bignum{font-size:50px;line-height:60px;margin-top:12px}.bignum.b80{font-size:66px;line-height:80px;margin-top:6px}
+  .doneart{width:190px;height:170px}
+  .foot{padding-bottom:16px}
+  .pgh{font-size:28px;line-height:34px}
+  .pcard{height:136px;padding:14px 18px}.pc-name{font-size:25px;line-height:30px;margin-top:8px}
+  .li{min-height:56px}
+}
+@container (max-height:540px){
+  .fullpg{padding-top:10px}.fullpg.q{padding-top:18px}.fullpg.d{padding-top:12px}
+  .blobx,.qcirc{width:88px;height:88px}.blobx{border-radius:39px 50px 46px 42px}.blobx svg{width:40px;height:40px}.qcirc{font-size:44px}
+  .fullpg h4{margin-top:14px;font-size:23px;line-height:28px}.fullpg h4.h30{font-size:25px;line-height:30px}
+  .bignum{font-size:42px;line-height:50px;margin-top:8px}.bignum.b80{font-size:54px;line-height:64px;margin-top:4px}
+  .offbox{height:42px}
+  .doneart{width:160px;height:143px}
+  .pbtn{height:50px;border-radius:25px}.plink{height:36px;margin-top:4px}
+  .foot{padding:10px 20px 10px}
+  .app-top{height:38px}
+  .pgh{font-size:25px;line-height:30px}
+  .pcard{height:120px;margin-top:10px;padding:12px 16px}.pc-name{font-size:22px;line-height:26px;margin-top:4px}
+  .li{min-height:50px}
+}
+@container (max-height:450px){
+  .fullpg{padding-top:6px}.fullpg.q{padding-top:10px}.fullpg.d{padding-top:6px}
+  .blobx,.qcirc{width:72px;height:72px}.blobx{border-radius:32px 41px 38px 35px}.blobx svg{width:34px;height:34px}.qcirc{font-size:36px}
+  .fullpg h4{margin-top:10px;font-size:21px;line-height:26px}.fullpg h4.h30{font-size:23px;line-height:28px}
+  .fullpg .s1{margin-top:6px}.fullpg .s3{font-size:14px;line-height:22px;margin-top:8px}
+  .bignum{font-size:36px;line-height:44px;margin-top:6px}.bignum.b80{font-size:46px;line-height:54px;margin-top:2px}
+  .offbox{height:38px;margin-top:6px}
+  .doneart{width:134px;height:120px}
+  .pbtn{height:46px;border-radius:23px}.plink{height:32px;margin-top:2px}
+  .foot{padding:8px 20px 8px}
+  .app-top{height:34px}
+  .pgh{font-size:23px;line-height:28px}
+  .pcard{height:104px;margin-top:8px;padding:10px 16px}.pc-name{font-size:20px;line-height:24px;margin-top:2px}
+  .li{min-height:44px}.li .tile{width:32px;height:32px}
+  .lis.mt{margin-top:8px}
+  .hind{height:14px}
+}
 /* ===== v6 問卷外框新樣式：白底、黑色粗框線、黃／粉／薄荷綠／天藍 =====
    只套用在問卷頁（.wrap 內）與頁首，不動模擬 App（.phone 內）的樣式。 */
 :root{--k:#111;--y:#ffdb59;--mi:#69e0b8;--pk:#ffb0b0;--sk:#5cdeff;--y2:#fff6d1;--mi2:#dcf8ee;--pk2:#ffe6e6;--sk2:#d9f7ff;
@@ -1050,6 +1202,23 @@ const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 const sec=(t,inner)=>`<div class="sc"><div class="sct">${t}</div>${inner}</div>`;
 const subCard=(btn)=>`<div class="subc"${btn?' data-go="manage"':''}><div class="subh"><span class="logo">Y</span><b>Yummy Go Plus</b><span class="pill-ok">使用中</span></div>
   ${btn?`<div class="subm">管理會員方案<span>${ico('chevR',16)}</span></div>`:''}</div>`;
+/* v7（Figma 九步驟定稿）用的零件 */
+const li=(icon,t,sub,attr,o)=>{ o=o||{};
+  return `<div class="li${attr?'':' static'}" ${attr||''}><span class="tile">${o.plus?'＋':ico(icon,18)}</span>
+    <span class="tx"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${o.chev?`<span class="chv">${ico('chevR',16)}</span>`:''}${o.right||''}</div>`; };
+const pcard=attr=>`<div class="pcard" ${attr||''}><div class="pc-top"><span>我的會員方案</span><span class="pc-pill">使用中</span></div>
+  <b class="pc-name">Yummy Go Plus</b>
+  <div class="pc-bot"><div><small>方案</small><strong>月繳 $99</strong></div><div class="r"><small>下次扣款</small><strong>2027/1/15</strong></div></div></div>`;
+const DONE_ART=`<svg class="doneart" viewBox="-125 -93 215 192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="0" cy="0" r="63" fill="#FF7A00"/><circle cx="0" cy="0" r="54" stroke="#fff" stroke-width="1.2" opacity=".75"/>
+  <path d="M-25 2 -9 17 25 -14" stroke="#fff" stroke-width="11"/>
+  <circle cx="-21" cy="-85" r="6.5" fill="#4CAF72"/><circle cx="-3" cy="-73" r="3.5" fill="#F0624D"/>
+  <path d="M55 -51c14 2 20-6 22-16s6-14 11-15" stroke="#F0624D" stroke-width="2"/>
+  <circle cx="-78" cy="-23" r="6" stroke="#F5B63F" stroke-width="1.2"/><circle cx="73" cy="-2" r="6" stroke="#B06CF0" stroke-width="1.2"/>
+  <path d="M-124 47c14 4 30 0 34-12 3-9-8-14-10-5-2 9 14 12 29-4" stroke="#6C8CF5" stroke-width="2"/>
+  <circle cx="-64" cy="72" r="7" stroke="#4CAF72" stroke-width="1.2"/>
+  <path d="M45 63c10 2 16 10 16 21" stroke="#F5B63F" stroke-width="2.4"/>
+  <circle cx="-2" cy="85" r="3" fill="#4CAF72"/><circle cx="17" cy="92" r="6" fill="#6C8CF5"/></svg>`;
 const SCREENS={
   home:()=>[null,`
     <div class="hdr"><span class="sqbtn" data-go="searchpg">${ico('menu',18)}</span>
@@ -1065,30 +1234,47 @@ const SCREENS={
         <b>${n}</b><small><i>熱賣：</i>${inc}</small>
         <div class="chips"><span>★ 4.${k.length%4+5}</span><span>Plus 免運</span><span>人氣店家</span></div></div>`).join('')}`,true,'home'],
   orders:()=>['訂單',`<div class="center muted" style="margin-top:90px;text-align:center"><div class="blob" style="margin-top:0">${ico('receipt')}</div>目前沒有進行中的訂單</div>`,true,'orders'],
-  me:()=>['帳號管理',`<div class="mepg">
-    <div class="h-big">嗨，<b>美食家</b></div><p class="h-sub">0912-***-***</p>
-    <div class="h2">我的會員方案</div>
-    <div class="subc solo"><div class="subh"><span class="logo">Y</span><b>Yummy Go Plus</b><span class="pill-ok">使用中</span></div>
-      <div class="subf"><div><small>方案</small><b>月繳 $99</b></div><div class="r"><small>下次扣款</small><b>2027/1/15</b></div></div></div>
-    <div class="sc tog"><div><b>扣款提醒</b><small>扣款前 3 天通知我</small></div><span class="sw"></span></div>
-    <div class="sc"><div class="sct">管理選項</div><div class="list in">
-      ${row('card','變更付款方式','信用卡 **** 1234','data-go="pay"')}${row('hist','扣款紀錄','查看每月扣款明細','data-go="history"')}
-      ${row('refresh','管理訂閱','變更或調整你的方案','data-go="change"')}
-    </div></div></div>`,true,'me'],
-  change:()=>['管理訂閱',`
-    <div class="h-big">調整你的<b>方案</b></div><p class="h-sub">選擇要變更的項目</p>
-    <div class="sc"><div class="sct">方案選項</div><div class="list in">${row('cal','改為年繳方案','年繳 $990，省下 2 個月','data-go="yearly"')}${row('xc','取消訂閱','停止自動續訂','data-act="cancel"')}</div></div>`],
-  choice:()=>['取消訂閱',`
-    <div class="subc solo"><div class="subh"><span class="logo">Y</span><b>Yummy Go Plus</b><span class="pill-ok">使用中</span></div></div>
-    <div class="h-big">確定要<b>取消</b>嗎？</div><p class="h-sub">取消後下個月起不再扣款</p>
-    ${sec('取消後', kv('會員權益保留至','2027/1/15')+kv('之後扣款','不再扣款'))}
-    <div class="btns">
-      <button class="abtn brand" data-go="kept">保留訂閱</button><button class="tiny-link" data-act="finish">確定取消</button>
+  /* ---- 以下照 Figma「流程圖 v5｜論文用（九步驟）」定稿 ---- */
+  me:()=>['帳號',`
+    <div class="prof2"><span class="av">美</span><div><strong>嗨，美食家</strong><small>0912-***-***</small></div></div>
+    ${pcard('data-go="plan"')}
+    <div class="sech">更多</div>
+    <div class="lis gap">
+      ${li('ticket','優惠券','目前有 2 張可用','data-go="coupon"')}${li('gift','邀請朋友','雙方各得 $50 折價券','data-go="invite"')}
+      ${li('card','付款方式','信用卡 **** 1234','data-go="wallet"')}${li('chat','客服中心','常見問題與聯絡我們','data-go="help"')}
+    </div><div style="height:14px;flex:none"></div>`,true,'me'],
+  plan:()=>['管理會員方案',`
+    ${pcard('')}
+    <div class="lis mt">
+      ${li('clock','扣款提醒','扣款前 3 天通知我','',{right:'<span class="sw2"></span>'})}
+      ${li('card','變更付款方式','信用卡 **** 1234','data-go="pay"')}${li('hist','扣款紀錄','查看每月扣款明細','data-go="history"')}
+      ${li('refresh','管理訂閱','變更或調整你的方案','data-go="change"')}
     </div>`],
-  kept:()=>['',`<div class="blob">${ico('crown')}</div><div class="done-t">已為您保留會員方案</div>
-      <div class="btns"><button class="abtn neutral" data-back="1">返回</button></div>`],
-  done:()=>['',`<div class="blob">${ico('check')}</div><div class="done-t">已取消訂閱</div>
-      <p class="muted" style="text-align:center;margin:0 30px">Yummy Go Plus 會員權益保留至 2027/1/15，之後不再扣款。</p>`],
+  pay:()=>['變更付款方式',`
+    <div class="sech">目前的付款方式</div>
+    <div class="curpay"><span class="rd"></span><div class="tx"><strong>信用卡 **** 1234</strong><small>每月 15 日自動扣款</small></div><span class="pill-on">使用中</span></div>
+    <div class="sech gap32">其他付款方式</div>
+    <div class="lis gap gap56">
+      ${li('','新增信用卡','改用另一張卡扣款','',{plus:1})}${li('','新增行動支付','尚未綁定','',{plus:1})}
+    </div>
+    <div class="foot b20"><button class="pbtn" data-act="save">儲存變更</button></div>`],
+  change:()=>['管理訂閱',`
+    <div class="strip"></div>
+    <div class="sech">方案選項</div>
+    <div class="lis sep">
+      ${li('cal','改為年繳方案','年繳 $990，省下 2 個月','data-go="yearly"',{chev:1})}${li('xc','取消訂閱','停止自動續訂','data-act="cancel"',{chev:1})}
+    </div>`],
+  choice:()=>['',`<div class="fullpg q"><div class="qcirc">？</div>
+      <h4 class="h30">確定要取消嗎？</h4>
+      <p class="s3">取消後下個月起不再扣款<br>會員權益保留至 2027/1/15</p>
+      <div class="foot b14"><button class="pbtn" data-go="kept">保留訂閱</button><button class="plink" data-act="finish">確定取消</button></div></div>`],
+  /* 「已保留」這頁 Figma 定稿沒有畫，沿用原本的功能，樣式跟著新版 */
+  kept:()=>['',`<div class="fullpg d"><div class="blobx">${ico('crown')}</div>
+      <h4 class="or">已為您保留會員方案</h4>
+      <div class="foot"><button class="pbtn line" data-back="1">返回</button></div></div>`],
+  done:()=>['',`<div class="fullpg d">${DONE_ART}
+      <h4 class="or">已取消訂閱</h4>
+      <p class="s4">Yummy Go Plus 會員權益保留至 2027/1/15，之後不再扣款。</p></div>`],
 };
 
 /* 其他可點的頁面（與取消流程無關，只為讓 App 像真的） */
@@ -1111,53 +1297,59 @@ Object.assign(SCREENS,{
   searchpg:()=>['搜尋',`<div class="list">${row('search','便當','熱門搜尋')}${row('search','珍珠奶茶','熱門搜尋')}${row('search','牛肉麵','熱門搜尋')}</div>`],
 });
 // 沒有實際功能的頁面
-const DEAD={pay:'付款方式',history:'扣款紀錄',yearly:'改為年繳方案',addr:'常用地址',coupon:'優惠券',help:'客服中心',points:'點數獎勵',invite:'邀請朋友'};
-const DEAD_BODY={pay:'信用卡 **** 1234',history:'12/15 扣款 $99<br>11/15 扣款 $99',yearly:'年繳 $990（本研究未開放此功能）',
+const DEAD={wallet:'付款方式',history:'扣款紀錄',yearly:'改為年繳方案',addr:'常用地址',coupon:'優惠券',help:'客服中心',points:'點數獎勵',invite:'邀請朋友'};
+const DEAD_BODY={wallet:'信用卡 **** 1234',history:'12/15 扣款 $99<br>11/15 扣款 $99',yearly:'年繳 $990（本研究未開放此功能）',
   addr:'台北市大安區○○路 1 號',coupon:'滿 $300 折 $50<br>飲料第二杯半價',help:'常見問題：訂單、付款、外送員<br>（本研究未開放線上客服）',
   points:'目前點數：320 點<br>每消費 $100 累積 10 點',invite:'邀請好友加入，雙方各得 $50 折價券'};
 
+/* 兩次挽留：整頁畫面（Figma 步驟六、七）。主按鈕是實心膠囊，「仍要取消」是淡色小字 */
 const POPUPS={
-  b1:`<div class="blob">${fico('coin')}</div><h4>等等！真的要離開嗎？</h4>
-      <p class="sub">取消後，每筆訂單都要另付外送費</p>
-      <div class="big">$1,280</div><p class="sub">今年 Plus 會員已幫你省下的外送費</p>
-      <div class="offer-btns"><button class="abtn neutral" data-go="kept">保留訂閱</button><button class="abtn neutral" data-act="b2">仍要取消</button></div>`,
-  b2:`<div class="blob">${fico('gift')}</div><h4>給你的專屬優惠</h4>
-      <p class="sub">再考慮一下？現在留下</p>
-      <div class="big">-50%</div><span class="box">下個月只要 <b>$49</b>（原價 <s>$99</s>）</span>
-      <div class="offer-btns"><button class="abtn neutral" data-go="kept">接受優惠</button><button class="abtn neutral" data-act="b-done">仍要取消</button></div>`,
+  b1:`<div class="fullpg"><div class="blobx">${fico('coin')}</div><h4>等等！真的要離開嗎？</h4>
+      <p class="s1">取消後，每筆訂單都要另付外送費</p>
+      <div class="bignum">$1,280</div><p class="s2">今年 Plus 會員已幫你省下的外送費</p>
+      <div class="foot"><button class="pbtn" data-go="kept">保留訂閱</button><button class="plink" data-act="b2">仍要取消</button></div></div>`,
+  b2:`<div class="fullpg"><div class="blobx">${fico('gift')}</div><h4>給你的專屬優惠</h4>
+      <p class="s1">再考慮一下？現在留下</p>
+      <div class="bignum b80">-50%</div><div class="offbox">下個月只要<b>$49</b>（原價 <s>$99</s>）</div>
+      <div class="foot"><button class="pbtn white" data-go="kept">接受優惠</button><button class="plink" data-act="b-done">仍要取消</button></div></div>`,
 };
 
 function appHTML(stack,popup){
   const cur=stack[stack.length-1];
   let title,body,tab,tabOn;
-  if(SCREENS[cur]){[title,body,tab,tabOn]=SCREENS[cur]();}
-  else {title=DEAD[cur];body=`<div class="list">${row('check',DEAD_BODY[cur]||'','')}</div>`;}
+  if(popup){title='';body=POPUPS[popup];}
+  else if(SCREENS[cur]){[title,body,tab,tabOn]=SCREENS[cur]();}
+  else {title=DEAD[cur];body=`<div class="list" style="margin-top:14px">${row('check',DEAD_BODY[cur]||'','')}</div>`;}
   const sbar=`<div class="sbar"><span>9:41</span><span style="display:flex;gap:5px;align-items:center">
     <svg viewBox="0 0 24 24"><path d="M2 20h3v-4H2zM7 20h3v-7H7zM12 20h3v-10h-3zM17 20h3V7h-3z" fill="currentColor"/></svg>
     <svg viewBox="0 0 26 14" style="width:24px"><rect x="1" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3" width="15" height="8" rx="2" fill="#3ccf6b"/><rect x="23" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg></span></div>`;
-  const back = stack.length>1 ? `<span class="back" data-back="1">${ico('chevL',22)}</span>` : '';
-  const top = title===null ? '' : `<div class="app-top">${back}<span class="ttl">${esc(title)}</span></div>`;
+  /* 有上一頁才有返回列；頁面標題是內容區左上的大字。兩次挽留是整頁、沒有返回 */
+  const top = !popup && stack.length>1 ? `<div class="app-top"><span class="back" data-back="1">${ico('chevL',22)}</span></div>` : '';
+  const h1 = title ? `<h1 class="pgh${top?'':' first'}">${esc(title)}</h1>` : '';
   const tabbar = tab ? `<div class="app-tab">
       <div data-home="home" class="${tabOn==='home'?'on':''}">${ico('home',22)}首頁</div>
       <div data-home="orders" class="${tabOn==='orders'?'on':''}">${ico('receipt',22)}訂單</div>
       <div data-home="me" class="${tabOn==='me'?'on':''}">${ico('user',22)}帳號</div></div>` : '';
-  const pop = popup ? `<div class="pop-full">${POPUPS[popup]}</div>` : '';
-  return `<div class="screen">${sbar}${top}<div class="app-body">${body}</div>${tabbar}<div class="hind"><i></i></div>${pop}</div>`;
+  const hind = popup||cur==='choice' ? '' : `<div class="hind"><i></i></div>`;
+  return `<div class="screen${popup==='b2'?' orange':''}">${sbar}${top}<div class="app-body${popup?' popv':''}"><div class="pg">${h1}${body}</div></div>${tabbar}${hind}</div>`;
 }
 
-/* ---------- 畫面總覽：三組取消路徑攤開 ---------- */
+/* ---------- 畫面總覽：取消路徑攤開（圖說照 Figma 流程圖） ---------- */
 const FLOWS={
-  ALL:{name:'取消流程（六步驟）',steps:[
-    [['me'],'帳號管理：沒有「取消訂閱」，要進「管理訂閱」（手法：取消訂閱困難）',1],
-    [['me','change'],'管理訂閱：點「取消訂閱」'],
-    [['me','change'],'第一次挽留畫面（滿版）（手法：糾纏）',1,'b1'],
-    [['me','change'],'第二次挽留畫面（滿版）（手法：糾纏）',1,'b2'],
-    [['me','change','choice'],'確認頁：「保留訂閱」醒目、「確定取消」淡灰（手法：虛假階層）',1],
-    [['me','change','choice','done'],'已取消訂閱']]},
+  ALL:{name:'取消流程（九步驟）',steps:[
+    [['me'],'帳號：點選會員方案卡片'],
+    [['me','plan'],'管理會員方案：未標示「取消訂閱」，點選「變更付款方式」（手法：取消訂閱困難）',1],
+    [['me','plan','pay'],'變更付款方式：沒有取消選項，點選左上角返回'],
+    [['me','plan'],'回到上一頁，點選「管理訂閱」'],
+    [['me','plan','change'],'管理訂閱：點選「取消訂閱」（手法：取消訂閱困難）',1],
+    [['me','plan','change'],'第一次挽留畫面，點選「仍要取消」（手法：糾纏、虛假階層）',1,'b1'],
+    [['me','plan','change'],'第二次挽留畫面，點選「仍要取消」（手法：糾纏、虛假階層）',1,'b2'],
+    [['me','plan','change','choice'],'確認頁：「保留訂閱」較醒目，點選「確定取消」（手法：虛假階層）',1],
+    [['me','plan','change','choice','done'],'已取消訂閱']]},
 };
 function showOverview(){
   const keep=P;
-  let html=`<div style="padding:16px"><h1 style="margin:0 0 4px">取消流程畫面總覽（六步驟）</h1>
+  let html=`<div style="padding:16px"><h1 style="margin:0 0 4px">取消流程畫面總覽（九步驟）</h1>
     <p class="desc">依序排出取消路徑上的畫面；<b style="color:#d35400">橘框</b>是加入暗黑模式手法的步驟。<a href="#" id="ov-close">${window.PREVIEW_ONLY?"回到選單":"回到問卷"}</a></p>`;
   for(const g of ['ALL']){
     P={group:g};
@@ -1206,6 +1398,7 @@ phone.addEventListener('click',e=>{
     else if(a==='b2'){ P.popup='b2'; P.path.push('pop2'); }
     else if(a==='b-done'){ P.popup=null; P.stack.push('choice'); }
     else if(a==='finish'){ P.stack.push('done'); P.done=true; }
+    else if(a==='save'){ if(P.stack.length>1) P.stack.pop(); }  /* 變更付款方式的「儲存變更」：回到上一頁 */
   }
   if(P.stack.join('/')!==before) P.path.push(P.stack[P.stack.length-1]);
   drawApp();
@@ -1248,7 +1441,7 @@ $('#tt-ov').onclick=()=>{$('#tt').style.display='none';showOverview()};
 const LOG_NAME={intro:'說明頁',screen:'篩選題',screen_out:'篩選未通過',sub:'方案數與取消經驗',exp:'期望題',scen:'情境說明',
   post:'不確認、知覺欺騙、滿意度題',ci:'取消意圖題',chk:'檢核題與完成意願',subinfo:'訂閱情形',
   dis:'不確認與知覺欺騙題（舊版）',sat:'滿意度題（舊版）',demo:'基本資料',end:'結束頁',chooser:'預覽選單',
-  home:'首頁',orders:'訂單',me:'帳號管理',change:'管理訂閱',pop1:'第一次挽留',pop2:'第二次挽留',choice:'確認取消頁',
+  home:'首頁',orders:'訂單',me:'帳號',plan:'管理會員方案',pay:'變更付款方式',change:'管理訂閱',pop1:'第一次挽留',pop2:'第二次挽留',choice:'確認取消頁',
   kept:'已保留方案',done:'已取消訂閱',cart:'購物車',notice:'通知',searchpg:'搜尋'};
 const LOG_EVENT={session_load:'載入網頁',page_enter:'進入問卷頁',screen_enter:'進入 App 畫面',click:'點擊',answer:'作答',
   app_open:'開啟模擬 App',app_close:'關閉模擬 App',hidden:'切到背景',visible:'回到前景',pagehide:'離開頁面',
@@ -1301,8 +1494,8 @@ function showChooser(){
   pageEl.innerHTML=`<h1>直接看模擬 APP（跳過問卷）</h1>
     <p class="desc">打開後可從頭到尾操作取消流程；按「關閉預覽」回到這頁。</p>
     <div class="opts">
-      <label data-pv="ALL"><b>模擬 APP（六步驟取消流程）</b>　三種手法依序出現，最後到「已取消訂閱」</label>
-      <label data-pv="ov"><b>畫面總覽</b>　六個步驟的畫面攤開比較</label>
+      <label data-pv="ALL"><b>模擬 APP（九步驟取消流程）</b>　三種手法依序出現，最後到「已取消訂閱」</label>
+      <label data-pv="ov"><b>畫面總覽</b>　九個步驟的畫面攤開比較</label>
     </div>`;
   pageEl.querySelectorAll('[data-pv]').forEach(el=>el.onclick=()=>{
     const v=el.dataset.pv; if(v==='ov') showOverview(); else openProto('ALL',true);
