@@ -378,7 +378,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .li .tile{width:35px;height:35px;border-radius:10px;background:#FFF1E2;color:#FF7A00;display:flex;align-items:center;
   justify-content:center;flex:none;font-size:22px;line-height:1;font-weight:400}
 .li .tx{flex:1;min-width:0}
-.li .tx b{display:block;font-size:17px;font-weight:400;line-height:20px;color:#000}
+.li .tx b{display:block;font-size:17px;font-weight:700;line-height:20px;color:#000}
 .li .tx small{display:block;font-size:12px;line-height:14px;color:#6B6B6B;margin-top:2px}
 .lis.gap .li+.li{margin-top:14px}
 .lis.gap56 .li{min-height:56px}
@@ -733,12 +733,18 @@ body.on-intro #tt-btn{bottom:84px}
 @media(max-width:620px){
   #lb{padding:0;background:#fff;align-items:stretch;justify-content:flex-start}
   .lb-task{flex:none;max-width:none;margin:0;padding:9px 14px;background:#111418;color:#fff;font-size:.82rem;line-height:1.45;text-wrap:balance}
-  .phone{flex:1 1 auto;min-height:0;width:100%;height:auto;padding:0;border-radius:0;background:#fff;box-shadow:none}
-  .screen,.lb-finish{border-radius:0}
-  .screen{padding-top:12px}
+  .phone{flex:1 1 auto;min-height:0;width:100%;height:auto;padding:0;border-radius:0;background:#fff;box-shadow:none;position:relative;overflow:hidden}
+  /* App 整體縮小 10%：畫面先放大成 111% 再縮回 90%，剛好填滿 */
+  .screen{position:absolute;left:0;top:0;width:111.112%;height:111.112%;flex:none;transform:scale(.9);transform-origin:0 0;border-radius:0;padding-top:12px}
+  .lb-finish{border-radius:0}
   .sbar,.hind{display:none}
   .lb-giveup{flex:none;margin:0;padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px));background:#111418;color:#d2d6dc;font-size:.82rem}
   #giveup[style*="hidden"]{display:none}
+  /* 預覽模式：關閉放在右上角的 X，不佔底部 */
+  #lb.demo .lb-task{min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 52px}
+  #lb.demo .lb-task .dk{display:none}
+  #lb.demo .lb-giveup{position:absolute;top:0;right:0;width:50px;height:44px;padding:0;background:none;font-size:0;text-decoration:none;display:flex;align-items:center;justify-content:center}
+  #lb.demo .lb-giveup::before{content:"\2715";font-size:19px;line-height:1;color:#fff}
   body:has(#lb.show) #tt-btn{display:none}
 }
 /* 手機滿版結束 */
@@ -1487,14 +1493,14 @@ let P=null; // 這次操作的狀態
 
 function openProto(group,demo){
   P={group,demo,stack:['me'],popup:null,clicks:0,path:['me'],t0:Date.now(),done:false,giveTimer:null};
-  lb.classList.add('show');
+  lb.classList.add('show'); lb.classList.toggle('demo',!!demo);
   document.body.style.overflow='hidden';
   $('#giveup').style.visibility=demo?'visible':'hidden';  /* 第十版：正式作答沒有放棄選項 */
   P.giveTimer=null;
   LOG.curPage=null; LOG.curScreen=null; LOG.add('app_open',{value:demo?'preview':'task'});
   const task=$('.lb-task');
   if(demo){
-    task.textContent='預覽模式：可從頭到尾操作取消流程，按下方「關閉預覽」離開。';
+    task.innerHTML='預覽模式：可從頭到尾操作取消流程<span class="dk">，按下方「關閉預覽」離開</span>。';
     $('#giveup').textContent='關閉預覽';
   } else {
     task.textContent='任務：請在下方的 App 中，取消「Yummy Go Plus」會員方案。';
