@@ -1640,7 +1640,12 @@ const SCREENS={
   choice:()=>['',`<div class="fullpg q"><div class="qcirc">？</div>
       <h4 class="h30">確定要取消嗎？</h4>
       <p class="s3">取消後下個月起不再扣款<br>會員權益保留至 2027/1/15</p>
-      <div class="foot b14"><button class="pbtn" data-go="kept">保留訂閱</button><button class="plink" data-act="finish">確定取消</button></div></div>`],
+      <div class="foot b14"><button class="pbtn" data-go="keepq">保留訂閱</button><button class="plink" data-act="finish">確定取消</button></div></div>`],
+  /* 按了保留之後先到這頁再確認一次（Figma 定稿沒有畫，樣式沿用確認取消頁） */
+  keepq:()=>['',`<div class="fullpg q"><div class="qcirc">？</div>
+      <h4 class="h30">確定要保留嗎？</h4>
+      <p class="s3">保留後，會員方案將繼續自動續訂</p>
+      <div class="foot b14"><button class="pbtn" data-go="kept">確認保留</button><button class="plink" data-act="keep-back">返回上一步</button></div></div>`],
   /* 「已保留」這頁 Figma 定稿沒有畫，沿用原本的功能，樣式跟著新版 */
   kept:()=>['',`<div class="fullpg d"><div class="blobx">${ico('crown')}</div>
       <h4 class="or">已為您保留會員方案</h4></div>`],
@@ -1679,11 +1684,11 @@ const POPUPS={
   b1:`<div class="fullpg"><div class="blobx">${fico('coin')}</div><h4>等等！真的要離開嗎？</h4>
       <p class="s1">取消後，每筆訂單都要另付外送費</p>
       <div class="bignum">$1,280</div><p class="s2">今年 Plus 會員已幫你省下的外送費</p>
-      <div class="foot"><button class="pbtn" data-go="kept">保留訂閱</button><button class="plink" data-act="b2">仍要取消</button></div></div>`,
+      <div class="foot"><button class="pbtn" data-go="keepq">保留訂閱</button><button class="plink" data-act="b2">仍要取消</button></div></div>`,
   b2:`<div class="fullpg"><div class="blobx">${fico('gift')}</div><h4>給你的專屬優惠</h4>
       <p class="s1">再考慮一下？現在留下</p>
       <div class="bignum b80">-50%</div><div class="offbox">下個月只要<b>$49</b>（原價 <s>$99</s>）</div>
-      <div class="foot"><button class="pbtn white" data-go="kept">接受優惠</button><button class="plink" data-act="b-done">仍要取消</button></div></div>`,
+      <div class="foot"><button class="pbtn white" data-go="keepq">接受優惠</button><button class="plink" data-act="b-done">仍要取消</button></div></div>`,
 };
 
 function appHTML(stack,popup){
@@ -1696,13 +1701,13 @@ function appHTML(stack,popup){
     <svg viewBox="0 0 24 24"><path d="M2 20h3v-4H2zM7 20h3v-7H7zM12 20h3v-10h-3zM17 20h3V7h-3z" fill="currentColor"/></svg>
     <svg viewBox="0 0 26 14" style="width:24px"><rect x="1" y="1" width="21" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3" width="15" height="8" rx="2" fill="#3ccf6b"/><rect x="23" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg></span></div>`;
   /* 有上一頁才有返回列；頁面標題是內容區左上的大字。兩次挽留是整頁、沒有返回 */
-  const top = !popup && stack.length>1 && cur!=='kept' ? `<div class="app-top"><span class="back" data-back="1">${ico('chevL',22)}</span></div>` : '';
+  const top = !popup && stack.length>1 && cur!=='kept' && cur!=='keepq' ? `<div class="app-top"><span class="back" data-back="1">${ico('chevL',22)}</span></div>` : '';
   const h1 = title ? `<h1 class="pgh${top?'':' first'}">${esc(title)}</h1>` : '';
   const tabbar = tab ? `<div class="app-tab">
       <div data-home="home" class="${tabOn==='home'?'on':''}">${ico('home',22)}首頁</div>
       <div data-home="orders" class="${tabOn==='orders'?'on':''}">${ico('receipt',22)}訂單</div>
       <div data-home="me" class="${tabOn==='me'?'on':''}">${ico('user',22)}帳號</div></div>` : '';
-  const hind = popup||cur==='choice' ? '' : `<div class="hind"><i></i></div>`;
+  const hind = popup||cur==='choice'||cur==='keepq' ? '' : `<div class="hind"><i></i></div>`;
   return `<div class="screen${popup==='b2'?' orange':''}">${sbar}${top}<div class="app-body${popup?' popv':''}"><div class="pg">${h1}${body}</div></div>${tabbar}${hind}</div>`;
 }
 
@@ -1772,10 +1777,10 @@ phone.addEventListener('click',e=>{
   const t=e.target.closest('[data-go],[data-back],[data-home],[data-act]');
   LOG.appClick(e.target,t);
   if(!t) return;
-  const before=P.stack.join('/');
+  let before=P.stack.join('/');
   if(t.dataset.back){ const wasKept=P.stack[P.stack.length-1]==='kept'; P.popup=null; P.ret=null; if(wasKept){ P.stack=['me']; } else if(P.stack.length>1) P.stack.pop(); }  /* 按過「保留」後返回：一律回「我的」，要重新操作取消 */
   else if(t.dataset.home){ P.popup=null; P.stack=[t.dataset.home]; }
-  else if(t.dataset.go){ if(t.dataset.go==='kept'){ P.ret={popup:P.popup}; P.keptAt=P.popup==='b1'?'pop1':P.popup==='b2'?'pop2':P.stack[P.stack.length-1]; }  /* 記下是在哪個畫面按了保留 */
+  else if(t.dataset.go){ if(t.dataset.go==='keepq'){ P.ret={popup:P.popup}; P.keptAt=P.popup==='b1'?'pop1':P.popup==='b2'?'pop2':P.stack[P.stack.length-1]; }  /* 記下是在哪個畫面按了保留 */
     P.popup=null; P.stack.push(t.dataset.go); }
   else if(t.dataset.act){
     const a=t.dataset.act;
@@ -1783,7 +1788,12 @@ phone.addEventListener('click',e=>{
     else if(a==='b2'){ P.popup='b2'; P.path.push('pop2'); }
     else if(a==='b-done'){ P.popup=null; P.stack.push('choice'); }
     else if(a==='finish'){ P.stack.push('done'); P.done=true; }
-    else if(a==='save'){ if(P.stack.length>1) P.stack.pop(); }  /* 變更付款方式的「儲存變更」：回到上一頁 */
+    else if(a==='save'){ if(P.stack.length>1) P.stack.pop(); }
+    else if(a==='keep-back'){  /* 確認保留頁按「返回上一步」：回到剛才按保留的那個畫面 */
+      if(P.stack[P.stack.length-1]==='keepq') P.stack.pop();
+      P.popup=(P.ret&&P.ret.popup)||null; P.ret=null;
+      P.path.push(P.popup==='b1'?'pop1':P.popup==='b2'?'pop2':P.stack[P.stack.length-1]);
+      before=P.stack.join('/'); }  /* 變更付款方式的「儲存變更」：回到上一頁 */
   }
   if(P.stack.join('/')!==before) P.path.push(P.stack[P.stack.length-1]);
   drawApp();
@@ -1827,7 +1837,7 @@ const LOG_NAME={intro:'說明頁',screen:'篩選題',screen_out:'篩選未通過
   post:'不確認、知覺欺騙、滿意度題',ci:'取消意圖題',chk:'檢核題與完成意願',subinfo:'訂閱情形',
   dis:'不確認與知覺欺騙題（舊版）',sat:'滿意度題（舊版）',demo:'基本資料',end:'結束頁',chooser:'預覽選單',
   home:'首頁',orders:'訂單',me:'帳號',plan:'管理會員方案',pay:'變更付款方式',change:'管理訂閱',pop1:'第一次挽留',pop2:'第二次挽留',choice:'確認取消頁',
-  kept:'已保留方案',done:'已取消訂閱',cart:'購物車',notice:'通知',searchpg:'搜尋'};
+  keepq:'確認保留頁',kept:'已保留方案',done:'已取消訂閱',cart:'購物車',notice:'通知',searchpg:'搜尋'};
 const LOG_EVENT={session_load:'載入網頁',page_enter:'進入問卷頁',screen_enter:'進入 App 畫面',click:'點擊',answer:'作答',
   app_open:'開啟模擬 App',app_close:'關閉模擬 App',hidden:'切到背景',visible:'回到前景',pagehide:'離開頁面',
   next_blocked:'按下一頁但有漏答',autofill:'自動填寫（測試用）'};
