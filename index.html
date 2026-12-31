@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>取消訂閱流程問卷（試做版・操作紀錄）</title>
+<title>取消訂閱流程之研究問卷</title>
+<script>/* 測試用的按鈕與字樣預設隱藏；網址後面加 ?test=1 才顯示 */if(/[?&]test=1(&|$)/.test(location.search))document.documentElement.classList.add("trial-on")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap">
@@ -44,6 +45,7 @@ h1{font-size:1.3rem;margin:0 0 8px} h2{font-size:1.1rem;margin:0 0 8px}
 .done-tag{display:inline-block;background:#e6f4ea;color:#1e7d3a;border-radius:6px;padding:4px 10px;font-size:.9rem}
 
 /* ---------- 試做工具 ---------- */
+html:not(.trial-on) .trial-only{display:none!important}
 #tt-btn{position:fixed;right:12px;bottom:12px;z-index:50;background:#333;color:#fff;border:none;border-radius:20px;
   padding:8px 14px;font-size:.85rem;cursor:pointer;opacity:.85}
 #tt{position:fixed;right:12px;bottom:56px;z-index:50;background:#fff;border:1px solid var(--line);border-radius:10px;
@@ -764,7 +766,7 @@ body.on-intro #tt-btn{bottom:84px}
 <div class="top">
   <span class="dots" aria-hidden="true"><i></i></span>
   <span>取消訂閱流程問卷</span>
-  <span class="tag">試做版</span>
+  <span class="tag trial-only">試做版</span>
 </div>
 <header class="qhero" id="qhero" hidden>
   <canvas id="qhero-net" aria-hidden="true"></canvas>
@@ -786,8 +788,8 @@ body.on-intro #tt-btn{bottom:84px}
 </div>
 
 <!-- 試做工具 -->
-<button id="tt-btn">試做工具</button>
-<div id="tt">
+<button id="tt-btn" class="trial-only">試做工具</button>
+<div id="tt" class="trial-only">
   <b>試做工具（正式版會拿掉）</b>
   <div class="small">測試資料存在這台電腦的瀏覽器；有設定試算表網址時，操作紀錄會另外送到 Google 試算表。</div>
   <button id="tt-fill">自動填寫本頁（測試用）</button>
@@ -1313,7 +1315,7 @@ function render(){
         <p class="wish2">身體健康，萬事如意</p>
         <div class="sign">國立高雄師範大學事業經營學系<br>研究生：吳宜庭　敬啟<br>指導教授：許惠媚　博士<br>Email：${esc(CONTACT_EMAIL)}<br>中華民國${SURVEY_YEAR?` ${esc(SURVEY_YEAR)} `:'　　'}年${SURVEY_MONTH?` ${esc(SURVEY_MONTH)} `:'　　'}月</div>
       </div>
-      <div class="nav trial"><button class="btn ghost" id="skipapp">【試做】跳過問卷，直接看 APP</button></div>
+      <div class="nav trial trial-only"><button class="btn ghost" id="skipapp">【試做】跳過問卷，直接看 APP</button></div>
       <div class="cta"><label class="consent"><input type="checkbox" id="consent" name="consent" value="1" ${ok?'checked':''}><span>我已閱讀以上說明，並同意參加本研究。</span></label>
       <button class="btn primary" id="next" ${ok?'':'disabled'}>開始填答</button></div>
       </div>`;
@@ -1364,8 +1366,8 @@ function render(){
       </ol>
       <p class="src">以上是一般的消費建議，不是本研究的結果。</p>
       </div>
-      <div class="note">【試做版】這份測試資料已存在這台電腦的瀏覽器。按右下角「試做工具」可下載所有測試資料（CSV）。</div>
-      <div class="nav" style="justify-content:center"><button class="btn primary" id="again">再測一次</button></div>`;
+      <div class="note trial-only">【試做版】這份測試資料已存在這台電腦的瀏覽器。按右下角「試做工具」可下載所有測試資料（CSV）。</div>
+      <div class="nav trial-only" style="justify-content:center"><button class="btn primary" id="again">再測一次</button></div>`;
   } else {
     const hasL=p.items.some(it=>it.type==='likert');
     html=`<h2><span class="hl">${esc(p.title)}</span></h2>${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
@@ -1449,7 +1451,7 @@ function next(){
     }
     if(p.id==='screen' && (R.ans.screen_age==='2'||R.ans.screen_sub==='2')){
       pageEl.innerHTML=`<h1>感謝您的參與</h1><p>本問卷的對象為年滿 18 歲、目前有付費訂閱服務的使用者，您不需要繼續作答，謝謝！</p>
-        <div class="nav" style="justify-content:center"><button class="btn primary" id="again">重新開始（測試用）</button></div>`;
+        <div class="nav trial-only" style="justify-content:center"><button class="btn primary" id="again">重新開始（測試用）</button></div>`;
       R.ans.completed=0; pushAll(); LOG.page('screen_out'); $('#again').onclick=()=>{R=newResp();save();render()}; return;
     }
   }
